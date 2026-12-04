@@ -3094,6 +3094,8 @@ def draw_nfet_10v0_asym(layout, l, w):
     w = w * dbu_PERCISION
     cmp2cont = 0.07 * dbu_PERCISION
     cont_size = 0.22 * dbu_PERCISION
+    # half width of the drain COMP: the contact plus its COMP overlap (CO.4)
+    drain_hw = cont_size / 2 + cmp2cont
     np_enc_cmp = 0.16 * dbu_PERCISION
     pp_enc_cmp = 0.16 * dbu_PERCISION
     cont2ply = 0.15 * dbu_PERCISION
@@ -3121,7 +3123,7 @@ def draw_nfet_10v0_asym(layout, l, w):
             -(
                 dg_enc_cmp
                 + 2 * cmp2cont
-                + 1.5 * cont_size
+                + drain_hw + cont_size
                 + cmp2gr
                 + cont2ply
                 + cont_size
@@ -3134,7 +3136,7 @@ def draw_nfet_10v0_asym(layout, l, w):
             (
                 dg_enc_cmp
                 + 2 * cmp2cont
-                + 1.5 * cont_size
+                + drain_hw + cont_size
                 + cmp2gr
                 + cont2ply
                 + cont_size
@@ -3151,7 +3153,7 @@ def draw_nfet_10v0_asym(layout, l, w):
             -(
                 dg_enc_cmp
                 + 2 * cmp2cont
-                + 1.5 * cont_size
+                + drain_hw + cont_size
                 + cmp2gr
                 + cont2ply
                 + cont_size
@@ -3164,7 +3166,7 @@ def draw_nfet_10v0_asym(layout, l, w):
             (
                 dg_enc_cmp
                 + 2 * cmp2cont
-                + 1.5 * cont_size
+                + drain_hw + cont_size
                 + cmp2gr
                 + cont2ply
                 + cont_size
@@ -3178,12 +3180,12 @@ def draw_nfet_10v0_asym(layout, l, w):
     )
 
     # Inserting drain diffusion
-    cell.shapes(comp).insert(pya.Box(-cont_size / 2, -w / 2, cont_size / 2, w / 2))
+    cell.shapes(comp).insert(pya.Box(-drain_hw, -w / 2, drain_hw, w / 2))
     cell.shapes(mvsd).insert(
         pya.Box(
-            -(cont_size / 2 + cmp2cmp + mvsd_ov_cmp),
+            -(drain_hw + cmp2cmp + mvsd_ov_cmp),
             -w / 2 - mvsd_ext_cmp,
-            (cont_size / 2 + cmp2cmp + mvsd_ov_cmp),
+            (drain_hw + cmp2cmp + mvsd_ov_cmp),
             w / 2 + mvsd_ext_cmp,
         )
     )
@@ -3191,18 +3193,18 @@ def draw_nfet_10v0_asym(layout, l, w):
     # Inserting source diffusion
     cell.shapes(comp).insert(
         pya.Box(
-            (cont_size / 2 + cmp2cmp),
+            (drain_hw + cmp2cmp),
             -w / 2,
-            (cont_size / 2 + cmp2cmp + mvsd_ov_cmp + cont2ply + cont_size + cmp2cont)
+            (drain_hw + cmp2cmp + mvsd_ov_cmp + cont2ply + cont_size + cmp2cont)
             + l,
             w / 2,
         )
     )
     cell.shapes(comp).insert(
         pya.Box(
-            -(cont_size / 2 + cmp2cmp),
+            -(drain_hw + cmp2cmp),
             -w / 2,
-            -(cont_size / 2 + cmp2cmp + mvsd_ov_cmp + cont2ply + cont_size + cmp2cont)
+            -(drain_hw + cmp2cmp + mvsd_ov_cmp + cont2ply + cont_size + cmp2cont)
             - l,
             w / 2,
         )
@@ -3211,7 +3213,7 @@ def draw_nfet_10v0_asym(layout, l, w):
     cell.shapes(nplus).insert(
         pya.Box(
             -(
-                cont_size / 2
+                drain_hw
                 + cmp2cmp
                 + mvsd_ov_cmp
                 + cont2ply
@@ -3222,7 +3224,7 @@ def draw_nfet_10v0_asym(layout, l, w):
             - l,
             -w / 2 - np_enc_gate,
             (
-                cont_size / 2
+                drain_hw
                 + cmp2cmp
                 + mvsd_ov_cmp
                 + cont2ply
@@ -3238,17 +3240,17 @@ def draw_nfet_10v0_asym(layout, l, w):
     # Inserting gates
     cell.shapes(poly2).insert(
         pya.Box(
-            (cont_size / 2 + drain2ply),
+            (drain_hw + drain2ply),
             -w / 2 - ply_ext_cmp,
-            (cont_size / 2 + cmp2cmp + mvsd_ov_cmp) + l,
+            (drain_hw + cmp2cmp + mvsd_ov_cmp) + l,
             w / 2 + mvsd_ext_cmp + mvsd2gr - ply2gr,
         )
     )
     cell.shapes(poly2).insert(
         pya.Box(
-            -(cont_size / 2 + drain2ply),
+            -(drain_hw + drain2ply),
             -w / 2 - ply_ext_cmp,
-            -(cont_size / 2 + cmp2cmp + mvsd_ov_cmp) - l,
+            -(drain_hw + cmp2cmp + mvsd_ov_cmp) - l,
             w / 2 + mvsd_ext_cmp + mvsd2gr - ply2gr,
         )
     )
@@ -3279,7 +3281,7 @@ def draw_nfet_10v0_asym(layout, l, w):
             cont_cell_index,
             pya.Trans.new(
                 pya.Point.new(
-                    (cont_size / 2 + drain2ply) + dg,
+                    (drain_hw + drain2ply) + dg,
                     w / 2 + mvsd_ext_cmp + mvsd2gr - ply2gr - (metal_w + cont_size) / 2,
                 )
             ),
@@ -3294,7 +3296,7 @@ def draw_nfet_10v0_asym(layout, l, w):
             cont_cell_index,
             pya.Trans.new(
                 pya.Point.new(
-                    -(1.5 * cont_size + drain2ply) - dg,
+                    -(drain_hw + cont_size + drain2ply) - dg,
                     w / 2 + mvsd_ext_cmp + mvsd2gr - ply2gr - (metal_w + cont_size) / 2,
                 )
             ),
@@ -3306,17 +3308,17 @@ def draw_nfet_10v0_asym(layout, l, w):
     )
     cell.shapes(metal1).insert(
         pya.Box(
-            (cont_size / 2 + drain2ply),
+            (drain_hw + drain2ply),
             w / 2 + mvsd_ext_cmp + mvsd2gr - ply2gr - metal_w,
-            (cont_size / 2 + cmp2cmp + mvsd_ov_cmp) + l,
+            (drain_hw + cmp2cmp + mvsd_ov_cmp) + l,
             w / 2 + mvsd_ext_cmp + mvsd2gr - ply2gr,
         )
     )
     cell.shapes(metal1).insert(
         pya.Box(
-            -(cont_size / 2 + drain2ply),
+            -(drain_hw + drain2ply),
             w / 2 + mvsd_ext_cmp + mvsd2gr - ply2gr - metal_w,
-            -(cont_size / 2 + cmp2cmp + mvsd_ov_cmp) - l,
+            -(drain_hw + cmp2cmp + mvsd_ov_cmp) - l,
             w / 2 + mvsd_ext_cmp + mvsd2gr - ply2gr,
         )
     )
@@ -3340,7 +3342,7 @@ def draw_nfet_10v0_asym(layout, l, w):
             cont_cell_index,
             pya.Trans.new(
                 pya.Point.new(
-                    (cont_size / 2 + cmp2cmp + mvsd_ov_cmp + cont2ply) + l, -w / 2 + dy
+                    (drain_hw + cmp2cmp + mvsd_ov_cmp + cont2ply) + l, -w / 2 + dy
                 )
             ),
             pya.Point.new((cont_size + cont2cont), 0),
@@ -3354,7 +3356,7 @@ def draw_nfet_10v0_asym(layout, l, w):
             cont_cell_index,
             pya.Trans.new(
                 pya.Point.new(
-                    -(1.5 * cont_size + cmp2cmp + mvsd_ov_cmp + cont2ply) - l,
+                    -(drain_hw + cont_size + cmp2cmp + mvsd_ov_cmp + cont2ply) - l,
                     -w / 2 + dy,
                 )
             ),
@@ -3366,19 +3368,19 @@ def draw_nfet_10v0_asym(layout, l, w):
     )
     cell.shapes(metal1).insert(
         pya.Box(
-            (1.5 * cont_size + cmp2cmp + mvsd_ov_cmp + cont2ply + cmp2cont - metal_w)
+            (drain_hw + cont_size + cmp2cmp + mvsd_ov_cmp + cont2ply + cmp2cont - metal_w)
             + l,
             -w / 2,
-            (1.5 * cont_size + cmp2cmp + mvsd_ov_cmp + cont2ply + cmp2cont) + l,
+            (drain_hw + cont_size + cmp2cmp + mvsd_ov_cmp + cont2ply + cmp2cont) + l,
             w / 2,
         )
     )
     cell.shapes(metal1).insert(
         pya.Box(
-            -(1.5 * cont_size + cmp2cmp + mvsd_ov_cmp + cont2ply + cmp2cont - metal_w)
+            -(drain_hw + cont_size + cmp2cmp + mvsd_ov_cmp + cont2ply + cmp2cont - metal_w)
             - l,
             -w / 2,
-            -(1.5 * cont_size + cmp2cmp + mvsd_ov_cmp + cont2ply + cmp2cont) - l,
+            -(drain_hw + cont_size + cmp2cmp + mvsd_ov_cmp + cont2ply + cmp2cont) - l,
             w / 2,
         )
     )
@@ -3390,7 +3392,7 @@ def draw_nfet_10v0_asym(layout, l, w):
                 pya.Point(
                     -(
                         2 * cmp2cont
-                        + 1.5 * cont_size
+                        + drain_hw + cont_size
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -3404,7 +3406,7 @@ def draw_nfet_10v0_asym(layout, l, w):
                 pya.Point(
                     -(
                         2 * cmp2cont
-                        + 1.5 * cont_size
+                        + drain_hw + cont_size
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -3417,7 +3419,7 @@ def draw_nfet_10v0_asym(layout, l, w):
                 ),
                 pya.Point(
                     -(
-                        0.5 * cont_size
+                        drain_hw
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -3430,7 +3432,7 @@ def draw_nfet_10v0_asym(layout, l, w):
                 ),
                 pya.Point(
                     -(
-                        0.5 * cont_size
+                        drain_hw
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -3443,7 +3445,7 @@ def draw_nfet_10v0_asym(layout, l, w):
                 ),
                 pya.Point(
                     (
-                        0.5 * cont_size
+                        drain_hw
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -3456,7 +3458,7 @@ def draw_nfet_10v0_asym(layout, l, w):
                 ),
                 pya.Point(
                     (
-                        0.5 * cont_size
+                        drain_hw
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -3470,7 +3472,7 @@ def draw_nfet_10v0_asym(layout, l, w):
                 pya.Point(
                     -(
                         2 * cmp2cont
-                        + 1.5 * cont_size
+                        + drain_hw + cont_size
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -3484,7 +3486,7 @@ def draw_nfet_10v0_asym(layout, l, w):
                 pya.Point(
                     -(
                         2 * cmp2cont
-                        + 1.5 * cont_size
+                        + drain_hw + cont_size
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -3498,7 +3500,7 @@ def draw_nfet_10v0_asym(layout, l, w):
                 pya.Point(
                     (
                         2 * cmp2cont
-                        + 1.5 * cont_size
+                        + drain_hw + cont_size
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -3512,7 +3514,7 @@ def draw_nfet_10v0_asym(layout, l, w):
                 pya.Point(
                     (
                         2 * cmp2cont
-                        + 1.5 * cont_size
+                        + drain_hw + cont_size
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -3534,7 +3536,7 @@ def draw_nfet_10v0_asym(layout, l, w):
                 pya.Point(
                     -(
                         2 * cmp2cont
-                        + 1.5 * cont_size
+                        + drain_hw + cont_size
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -3550,7 +3552,7 @@ def draw_nfet_10v0_asym(layout, l, w):
                 pya.Point(
                     -(
                         2 * cmp2cont
-                        + 1.5 * cont_size
+                        + drain_hw + cont_size
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -3564,7 +3566,7 @@ def draw_nfet_10v0_asym(layout, l, w):
                 ),
                 pya.Point(
                     -(
-                        0.5 * cont_size
+                        drain_hw
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -3578,7 +3580,7 @@ def draw_nfet_10v0_asym(layout, l, w):
                 ),
                 pya.Point(
                     -(
-                        0.5 * cont_size
+                        drain_hw
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -3592,7 +3594,7 @@ def draw_nfet_10v0_asym(layout, l, w):
                 ),
                 pya.Point(
                     (
-                        0.5 * cont_size
+                        drain_hw
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -3606,7 +3608,7 @@ def draw_nfet_10v0_asym(layout, l, w):
                 ),
                 pya.Point(
                     (
-                        0.5 * cont_size
+                        drain_hw
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -3621,7 +3623,7 @@ def draw_nfet_10v0_asym(layout, l, w):
                 pya.Point(
                     -(
                         2 * cmp2cont
-                        + 1.5 * cont_size
+                        + drain_hw + cont_size
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -3636,7 +3638,7 @@ def draw_nfet_10v0_asym(layout, l, w):
                 pya.Point(
                     -(
                         2 * cmp2cont
-                        + 1.5 * cont_size
+                        + drain_hw + cont_size
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -3652,7 +3654,7 @@ def draw_nfet_10v0_asym(layout, l, w):
                 pya.Point(
                     (
                         2 * cmp2cont
-                        + 1.5 * cont_size
+                        + drain_hw + cont_size
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -3668,7 +3670,7 @@ def draw_nfet_10v0_asym(layout, l, w):
                 pya.Point(
                     (
                         2 * cmp2cont
-                        + 1.5 * cont_size
+                        + drain_hw + cont_size
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -3692,7 +3694,7 @@ def draw_nfet_10v0_asym(layout, l, w):
                 pya.Point(
                     -(
                         2 * cmp2cont
-                        + 1.5 * cont_size
+                        + drain_hw + cont_size
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -3706,7 +3708,7 @@ def draw_nfet_10v0_asym(layout, l, w):
                 pya.Point(
                     -(
                         2 * cmp2cont
-                        + 1.5 * cont_size
+                        + drain_hw + cont_size
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -3719,7 +3721,7 @@ def draw_nfet_10v0_asym(layout, l, w):
                 ),
                 pya.Point(
                     -(
-                        0.5 * cont_size
+                        drain_hw
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -3732,7 +3734,7 @@ def draw_nfet_10v0_asym(layout, l, w):
                 ),
                 pya.Point(
                     -(
-                        0.5 * cont_size
+                        drain_hw
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -3745,7 +3747,7 @@ def draw_nfet_10v0_asym(layout, l, w):
                 ),
                 pya.Point(
                     (
-                        0.5 * cont_size
+                        drain_hw
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -3758,7 +3760,7 @@ def draw_nfet_10v0_asym(layout, l, w):
                 ),
                 pya.Point(
                     (
-                        0.5 * cont_size
+                        drain_hw
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -3772,7 +3774,7 @@ def draw_nfet_10v0_asym(layout, l, w):
                 pya.Point(
                     -(
                         2 * cmp2cont
-                        + 1.5 * cont_size
+                        + drain_hw + cont_size
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -3786,7 +3788,7 @@ def draw_nfet_10v0_asym(layout, l, w):
                 pya.Point(
                     -(
                         2 * cmp2cont
-                        + 1.5 * cont_size
+                        + drain_hw + cont_size
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -3800,7 +3802,7 @@ def draw_nfet_10v0_asym(layout, l, w):
                 pya.Point(
                     (
                         2 * cmp2cont
-                        + 1.5 * cont_size
+                        + drain_hw + cont_size
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -3814,7 +3816,7 @@ def draw_nfet_10v0_asym(layout, l, w):
                 pya.Point(
                     (
                         2 * cmp2cont
-                        + 1.5 * cont_size
+                        + drain_hw + cont_size
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -3845,7 +3847,7 @@ def draw_nfet_10v0_asym(layout, l, w):
             2 * l
             + 2
             * (
-                0.5 * cont_size
+                drain_hw
                 + cmp2gr
                 + cont_size
                 + cmp2cont
@@ -3862,7 +3864,7 @@ def draw_nfet_10v0_asym(layout, l, w):
         2 * l
         + 2
         * (
-            0.5 * cont_size
+            drain_hw
             + cmp2gr
             + cont_size
             + cmp2cont
@@ -3883,7 +3885,7 @@ def draw_nfet_10v0_asym(layout, l, w):
                 pya.Point.new(
                     -(
                         cmp2cont
-                        + 1.5 * cont_size
+                        + drain_hw + cont_size
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -3909,7 +3911,7 @@ def draw_nfet_10v0_asym(layout, l, w):
                 pya.Point.new(
                     dxgr_h
                     - (
-                        0.5 * cont_size
+                        drain_hw
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -3936,7 +3938,7 @@ def draw_nfet_10v0_asym(layout, l, w):
                 pya.Point.new(
                     (
                         cmp2cont
-                        + 0.5 * cont_size
+                        + drain_hw
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -3962,7 +3964,7 @@ def draw_nfet_10v0_asym(layout, l, w):
                 pya.Point.new(
                     dxgr_h
                     - (
-                        0.5 * cont_size
+                        drain_hw
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -4015,6 +4017,8 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
     w = w * dbu_PERCISION
     cmp2cont = 0.07 * dbu_PERCISION
     cont_size = 0.22 * dbu_PERCISION
+    # half width of the drain COMP: the contact plus its COMP overlap (CO.4)
+    drain_hw = cont_size / 2 + cmp2cont
     np_enc_cmp = 0.16 * dbu_PERCISION
     pp_enc_cmp = 0.16 * dbu_PERCISION
     cont2ply = 0.15 * dbu_PERCISION
@@ -4044,7 +4048,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
             -(
                 dnw_enc_cmp
                 + 2 * cmp2cont
-                + 1.5 * cont_size
+                + drain_hw + cont_size
                 + cmp2gr
                 + cont_size
                 + cmp2cont
@@ -4058,7 +4062,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
             (
                 dnw_enc_cmp
                 + 2 * cmp2cont
-                + 1.5 * cont_size
+                + drain_hw + cont_size
                 + cmp2gr
                 + cont_size
                 + cmp2cont
@@ -4077,7 +4081,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                 + pcmp_gr2dnw
                 + dnw_enc_cmp
                 + 4 * cmp2cont
-                + 2.5 * cont_size
+                + drain_hw + 2 * cont_size
                 + cmp2gr
                 + cont_size
                 + cmp2cont
@@ -4101,7 +4105,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                 + pcmp_gr2dnw
                 + dnw_enc_cmp
                 + 4 * cmp2cont
-                + 2.5 * cont_size
+                + drain_hw + 2 * cont_size
                 + cmp2gr
                 + cont_size
                 + cmp2cont
@@ -4129,7 +4133,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                 + pcmp_gr2dnw
                 + dnw_enc_cmp
                 + 4 * cmp2cont
-                + 2.5 * cont_size
+                + drain_hw + 2 * cont_size
                 + cmp2gr
                 + cont_size
                 + cmp2cont
@@ -4153,7 +4157,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                 + pcmp_gr2dnw
                 + dnw_enc_cmp
                 + 4 * cmp2cont
-                + 2.5 * cont_size
+                + drain_hw + 2 * cont_size
                 + cmp2gr
                 + cont_size
                 + cmp2cont
@@ -4176,12 +4180,12 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
     )
 
     # Inserting drain diffusion
-    cell.shapes(comp).insert(pya.Box(-cont_size / 2, -w / 2, cont_size / 2, w / 2))
+    cell.shapes(comp).insert(pya.Box(-drain_hw, -w / 2, drain_hw, w / 2))
     cell.shapes(mvpsd).insert(
         pya.Box(
-            -(cont_size / 2 + cmp2cmp + mvpsd_ov_cmp),
+            -(drain_hw + cmp2cmp + mvpsd_ov_cmp),
             -w / 2 - mvpsd_ext_cmp,
-            (cont_size / 2 + cmp2cmp + mvpsd_ov_cmp),
+            (drain_hw + cmp2cmp + mvpsd_ov_cmp),
             w / 2 + mvpsd_ext_cmp,
         )
     )
@@ -4189,18 +4193,18 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
     # Inserting source diffusion
     cell.shapes(comp).insert(
         pya.Box(
-            (cont_size / 2 + cmp2cmp),
+            (drain_hw + cmp2cmp),
             -w / 2,
-            (cont_size / 2 + cmp2cmp + mvpsd_ov_cmp + cont2ply + cont_size + cmp2cont)
+            (drain_hw + cmp2cmp + mvpsd_ov_cmp + cont2ply + cont_size + cmp2cont)
             + l,
             w / 2,
         )
     )
     cell.shapes(comp).insert(
         pya.Box(
-            -(cont_size / 2 + cmp2cmp),
+            -(drain_hw + cmp2cmp),
             -w / 2,
-            -(cont_size / 2 + cmp2cmp + mvpsd_ov_cmp + cont2ply + cont_size + cmp2cont)
+            -(drain_hw + cmp2cmp + mvpsd_ov_cmp + cont2ply + cont_size + cmp2cont)
             - l,
             w / 2,
         )
@@ -4209,7 +4213,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
     cell.shapes(pplus).insert(
         pya.Box(
             -(
-                cont_size / 2
+                drain_hw
                 + cmp2cmp
                 + mvpsd_ov_cmp
                 + cont2ply
@@ -4220,7 +4224,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
             - l,
             -w / 2 - np_enc_gate,
             (
-                cont_size / 2
+                drain_hw
                 + cmp2cmp
                 + mvpsd_ov_cmp
                 + cont2ply
@@ -4236,17 +4240,17 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
     # Inserting gates
     cell.shapes(poly2).insert(
         pya.Box(
-            (cont_size / 2 + drain2ply),
+            (drain_hw + drain2ply),
             -w / 2 - ply_ext_cmp,
-            (cont_size / 2 + cmp2cmp + mvpsd_ov_cmp) + l,
+            (drain_hw + cmp2cmp + mvpsd_ov_cmp) + l,
             w / 2 + mvpsd_ext_cmp + mvpsd2gr - ply2gr,
         )
     )
     cell.shapes(poly2).insert(
         pya.Box(
-            -(cont_size / 2 + drain2ply),
+            -(drain_hw + drain2ply),
             -w / 2 - ply_ext_cmp,
-            -(cont_size / 2 + cmp2cmp + mvpsd_ov_cmp) - l,
+            -(drain_hw + cmp2cmp + mvpsd_ov_cmp) - l,
             w / 2 + mvpsd_ext_cmp + mvpsd2gr - ply2gr,
         )
     )
@@ -4277,7 +4281,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
             cont_cell_index,
             pya.Trans.new(
                 pya.Point.new(
-                    (cont_size / 2 + drain2ply) + dg,
+                    (drain_hw + drain2ply) + dg,
                     w / 2
                     + mvpsd_ext_cmp
                     + mvpsd2gr
@@ -4296,7 +4300,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
             cont_cell_index,
             pya.Trans.new(
                 pya.Point.new(
-                    -(1.5 * cont_size + drain2ply) - dg,
+                    -(drain_hw + cont_size + drain2ply) - dg,
                     w / 2
                     + mvpsd_ext_cmp
                     + mvpsd2gr
@@ -4312,17 +4316,17 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
     )
     cell.shapes(metal1).insert(
         pya.Box(
-            (cont_size / 2 + drain2ply),
+            (drain_hw + drain2ply),
             w / 2 + mvpsd_ext_cmp + mvpsd2gr - ply2gr - metal_w,
-            (cont_size / 2 + cmp2cmp + mvpsd_ov_cmp) + l,
+            (drain_hw + cmp2cmp + mvpsd_ov_cmp) + l,
             w / 2 + mvpsd_ext_cmp + mvpsd2gr - ply2gr,
         )
     )
     cell.shapes(metal1).insert(
         pya.Box(
-            -(cont_size / 2 + drain2ply),
+            -(drain_hw + drain2ply),
             w / 2 + mvpsd_ext_cmp + mvpsd2gr - ply2gr - metal_w,
-            -(cont_size / 2 + cmp2cmp + mvpsd_ov_cmp) - l,
+            -(drain_hw + cmp2cmp + mvpsd_ov_cmp) - l,
             w / 2 + mvpsd_ext_cmp + mvpsd2gr - ply2gr,
         )
     )
@@ -4346,7 +4350,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
             cont_cell_index,
             pya.Trans.new(
                 pya.Point.new(
-                    (cont_size / 2 + cmp2cmp + mvpsd_ov_cmp + cont2ply) + l, -w / 2 + dy
+                    (drain_hw + cmp2cmp + mvpsd_ov_cmp + cont2ply) + l, -w / 2 + dy
                 )
             ),
             pya.Point.new((cont_size + cont2cont), 0),
@@ -4360,7 +4364,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
             cont_cell_index,
             pya.Trans.new(
                 pya.Point.new(
-                    -(1.5 * cont_size + cmp2cmp + mvpsd_ov_cmp + cont2ply) - l,
+                    -(drain_hw + cont_size + cmp2cmp + mvpsd_ov_cmp + cont2ply) - l,
                     -w / 2 + dy,
                 )
             ),
@@ -4372,19 +4376,19 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
     )
     cell.shapes(metal1).insert(
         pya.Box(
-            (1.5 * cont_size + cmp2cmp + mvpsd_ov_cmp + cont2ply + cmp2cont - metal_w)
+            (drain_hw + cont_size + cmp2cmp + mvpsd_ov_cmp + cont2ply + cmp2cont - metal_w)
             + l,
             -w / 2,
-            (1.5 * cont_size + cmp2cmp + mvpsd_ov_cmp + cont2ply + cmp2cont) + l,
+            (drain_hw + cont_size + cmp2cmp + mvpsd_ov_cmp + cont2ply + cmp2cont) + l,
             w / 2,
         )
     )
     cell.shapes(metal1).insert(
         pya.Box(
-            -(1.5 * cont_size + cmp2cmp + mvpsd_ov_cmp + cont2ply + cmp2cont - metal_w)
+            -(drain_hw + cont_size + cmp2cmp + mvpsd_ov_cmp + cont2ply + cmp2cont - metal_w)
             - l,
             -w / 2,
-            -(1.5 * cont_size + cmp2cmp + mvpsd_ov_cmp + cont2ply + cmp2cont) - l,
+            -(drain_hw + cont_size + cmp2cmp + mvpsd_ov_cmp + cont2ply + cmp2cont) - l,
             w / 2,
         )
     )
@@ -4396,7 +4400,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                 pya.Point(
                     -(
                         2 * cmp2cont
-                        + 1.5 * cont_size
+                        + drain_hw + cont_size
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -4410,7 +4414,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                 pya.Point(
                     -(
                         2 * cmp2cont
-                        + 1.5 * cont_size
+                        + drain_hw + cont_size
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -4423,7 +4427,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                 ),
                 pya.Point(
                     -(
-                        0.5 * cont_size
+                        drain_hw
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -4436,7 +4440,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                 ),
                 pya.Point(
                     -(
-                        0.5 * cont_size
+                        drain_hw
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -4449,7 +4453,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                 ),
                 pya.Point(
                     (
-                        0.5 * cont_size
+                        drain_hw
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -4462,7 +4466,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                 ),
                 pya.Point(
                     (
-                        0.5 * cont_size
+                        drain_hw
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -4476,7 +4480,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                 pya.Point(
                     -(
                         2 * cmp2cont
-                        + 1.5 * cont_size
+                        + drain_hw + cont_size
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -4490,7 +4494,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                 pya.Point(
                     -(
                         2 * cmp2cont
-                        + 1.5 * cont_size
+                        + drain_hw + cont_size
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -4504,7 +4508,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                 pya.Point(
                     (
                         2 * cmp2cont
-                        + 1.5 * cont_size
+                        + drain_hw + cont_size
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -4518,7 +4522,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                 pya.Point(
                     (
                         2 * cmp2cont
-                        + 1.5 * cont_size
+                        + drain_hw + cont_size
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -4540,7 +4544,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                 pya.Point(
                     -(
                         2 * cmp2cont
-                        + 1.5 * cont_size
+                        + drain_hw + cont_size
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -4556,7 +4560,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                 pya.Point(
                     -(
                         2 * cmp2cont
-                        + 1.5 * cont_size
+                        + drain_hw + cont_size
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -4570,7 +4574,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                 ),
                 pya.Point(
                     -(
-                        0.5 * cont_size
+                        drain_hw
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -4584,7 +4588,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                 ),
                 pya.Point(
                     -(
-                        0.5 * cont_size
+                        drain_hw
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -4598,7 +4602,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                 ),
                 pya.Point(
                     (
-                        0.5 * cont_size
+                        drain_hw
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -4612,7 +4616,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                 ),
                 pya.Point(
                     (
-                        0.5 * cont_size
+                        drain_hw
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -4627,7 +4631,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                 pya.Point(
                     -(
                         2 * cmp2cont
-                        + 1.5 * cont_size
+                        + drain_hw + cont_size
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -4642,7 +4646,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                 pya.Point(
                     -(
                         2 * cmp2cont
-                        + 1.5 * cont_size
+                        + drain_hw + cont_size
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -4658,7 +4662,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                 pya.Point(
                     (
                         2 * cmp2cont
-                        + 1.5 * cont_size
+                        + drain_hw + cont_size
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -4674,7 +4678,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                 pya.Point(
                     (
                         2 * cmp2cont
-                        + 1.5 * cont_size
+                        + drain_hw + cont_size
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -4698,7 +4702,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                 pya.Point(
                     -(
                         2 * cmp2cont
-                        + 1.5 * cont_size
+                        + drain_hw + cont_size
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -4712,7 +4716,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                 pya.Point(
                     -(
                         2 * cmp2cont
-                        + 1.5 * cont_size
+                        + drain_hw + cont_size
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -4725,7 +4729,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                 ),
                 pya.Point(
                     -(
-                        0.5 * cont_size
+                        drain_hw
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -4738,7 +4742,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                 ),
                 pya.Point(
                     -(
-                        0.5 * cont_size
+                        drain_hw
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -4751,7 +4755,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                 ),
                 pya.Point(
                     (
-                        0.5 * cont_size
+                        drain_hw
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -4764,7 +4768,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                 ),
                 pya.Point(
                     (
-                        0.5 * cont_size
+                        drain_hw
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -4778,7 +4782,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                 pya.Point(
                     -(
                         2 * cmp2cont
-                        + 1.5 * cont_size
+                        + drain_hw + cont_size
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -4792,7 +4796,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                 pya.Point(
                     -(
                         2 * cmp2cont
-                        + 1.5 * cont_size
+                        + drain_hw + cont_size
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -4806,7 +4810,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                 pya.Point(
                     (
                         2 * cmp2cont
-                        + 1.5 * cont_size
+                        + drain_hw + cont_size
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -4820,7 +4824,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                 pya.Point(
                     (
                         2 * cmp2cont
-                        + 1.5 * cont_size
+                        + drain_hw + cont_size
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -4851,7 +4855,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
             2 * l
             + 2
             * (
-                0.5 * cont_size
+                drain_hw
                 + cmp2gr
                 + cont_size
                 + cmp2cont
@@ -4868,7 +4872,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
         2 * l
         + 2
         * (
-            0.5 * cont_size
+            drain_hw
             + cmp2gr
             + cont_size
             + cmp2cont
@@ -4889,7 +4893,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                 pya.Point.new(
                     -(
                         cmp2cont
-                        + 1.5 * cont_size
+                        + drain_hw + cont_size
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -4915,7 +4919,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                 pya.Point.new(
                     dxgr_h
                     - (
-                        0.5 * cont_size
+                        drain_hw
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -4942,7 +4946,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                 pya.Point.new(
                     (
                         cmp2cont
-                        + 0.5 * cont_size
+                        + drain_hw
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -4968,7 +4972,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                 pya.Point.new(
                     dxgr_h
                     - (
-                        0.5 * cont_size
+                        drain_hw
                         + cmp2gr
                         + cont_size
                         + cmp2cont
@@ -4999,7 +5003,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                             pcmp_gr2dnw
                             + dnw_enc_cmp
                             + 4 * cmp2cont
-                            + 2.5 * cont_size
+                            + drain_hw + 2 * cont_size
                             + cmp2gr
                             + cont_size
                             + cmp2cont
@@ -5023,7 +5027,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                             pcmp_gr2dnw
                             + dnw_enc_cmp
                             + 4 * cmp2cont
-                            + 2.5 * cont_size
+                            + drain_hw + 2 * cont_size
                             + cmp2gr
                             + cont_size
                             + cmp2cont
@@ -5047,7 +5051,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                             pcmp_gr2dnw
                             + dnw_enc_cmp
                             + 2 * cmp2cont
-                            + 1.5 * cont_size
+                            + drain_hw + cont_size
                             + cmp2gr
                             + cont_size
                             + cmp2cont
@@ -5071,7 +5075,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                             pcmp_gr2dnw
                             + dnw_enc_cmp
                             + 2 * cmp2cont
-                            + 1.5 * cont_size
+                            + drain_hw + cont_size
                             + cmp2gr
                             + cont_size
                             + cmp2cont
@@ -5095,7 +5099,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                             pcmp_gr2dnw
                             + dnw_enc_cmp
                             + 2 * cmp2cont
-                            + 1.5 * cont_size
+                            + drain_hw + cont_size
                             + cmp2gr
                             + cont_size
                             + cmp2cont
@@ -5119,7 +5123,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                             pcmp_gr2dnw
                             + dnw_enc_cmp
                             + 2 * cmp2cont
-                            + 1.5 * cont_size
+                            + drain_hw + cont_size
                             + cmp2gr
                             + cont_size
                             + cmp2cont
@@ -5143,7 +5147,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                             pcmp_gr2dnw
                             + dnw_enc_cmp
                             + 4 * cmp2cont
-                            + 2.5 * cont_size
+                            + drain_hw + 2 * cont_size
                             + cmp2gr
                             + cont_size
                             + cmp2cont
@@ -5167,7 +5171,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                             pcmp_gr2dnw
                             + dnw_enc_cmp
                             + 4 * cmp2cont
-                            + 2.5 * cont_size
+                            + drain_hw + 2 * cont_size
                             + cmp2gr
                             + cont_size
                             + cmp2cont
@@ -5191,7 +5195,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                             pcmp_gr2dnw
                             + dnw_enc_cmp
                             + 4 * cmp2cont
-                            + 2.5 * cont_size
+                            + drain_hw + 2 * cont_size
                             + cmp2gr
                             + cont_size
                             + cmp2cont
@@ -5215,7 +5219,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                             pcmp_gr2dnw
                             + dnw_enc_cmp
                             + 4 * cmp2cont
-                            + 2.5 * cont_size
+                            + drain_hw + 2 * cont_size
                             + cmp2gr
                             + cont_size
                             + cmp2cont
@@ -5247,7 +5251,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                             pcmp_gr2dnw
                             + dnw_enc_cmp
                             + 4 * cmp2cont
-                            + 2.5 * cont_size
+                            + drain_hw + 2 * cont_size
                             + cmp2gr
                             + cont_size
                             + cmp2cont
@@ -5273,7 +5277,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                             pcmp_gr2dnw
                             + dnw_enc_cmp
                             + 4 * cmp2cont
-                            + 2.5 * cont_size
+                            + drain_hw + 2 * cont_size
                             + cmp2gr
                             + cont_size
                             + cmp2cont
@@ -5299,7 +5303,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                             pcmp_gr2dnw
                             + dnw_enc_cmp
                             + 2 * cmp2cont
-                            + 1.5 * cont_size
+                            + drain_hw + cont_size
                             + cmp2gr
                             + cont_size
                             + cmp2cont
@@ -5325,7 +5329,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                             pcmp_gr2dnw
                             + dnw_enc_cmp
                             + 2 * cmp2cont
-                            + 1.5 * cont_size
+                            + drain_hw + cont_size
                             + cmp2gr
                             + cont_size
                             + cmp2cont
@@ -5351,7 +5355,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                             pcmp_gr2dnw
                             + dnw_enc_cmp
                             + 2 * cmp2cont
-                            + 1.5 * cont_size
+                            + drain_hw + cont_size
                             + cmp2gr
                             + cont_size
                             + cmp2cont
@@ -5377,7 +5381,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                             pcmp_gr2dnw
                             + dnw_enc_cmp
                             + 2 * cmp2cont
-                            + 1.5 * cont_size
+                            + drain_hw + cont_size
                             + cmp2gr
                             + cont_size
                             + cmp2cont
@@ -5403,7 +5407,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                             pcmp_gr2dnw
                             + dnw_enc_cmp
                             + 4 * cmp2cont
-                            + 2.5 * cont_size
+                            + drain_hw + 2 * cont_size
                             + cmp2gr
                             + cont_size
                             + cmp2cont
@@ -5429,7 +5433,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                             pcmp_gr2dnw
                             + dnw_enc_cmp
                             + 4 * cmp2cont
-                            + 2.5 * cont_size
+                            + drain_hw + 2 * cont_size
                             + cmp2gr
                             + cont_size
                             + cmp2cont
@@ -5455,7 +5459,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                             pcmp_gr2dnw
                             + dnw_enc_cmp
                             + 4 * cmp2cont
-                            + 2.5 * cont_size
+                            + drain_hw + 2 * cont_size
                             + cmp2gr
                             + cont_size
                             + cmp2cont
@@ -5481,7 +5485,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                             pcmp_gr2dnw
                             + dnw_enc_cmp
                             + 4 * cmp2cont
-                            + 2.5 * cont_size
+                            + drain_hw + 2 * cont_size
                             + cmp2gr
                             + cont_size
                             + cmp2cont
@@ -5516,7 +5520,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                             pcmp_gr2dnw
                             + dnw_enc_cmp
                             + 4 * cmp2cont
-                            + 2.5 * cont_size
+                            + drain_hw + 2 * cont_size
                             + cmp2gr
                             + cont_size
                             + cmp2cont
@@ -5540,7 +5544,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                             pcmp_gr2dnw
                             + dnw_enc_cmp
                             + 4 * cmp2cont
-                            + 2.5 * cont_size
+                            + drain_hw + 2 * cont_size
                             + cmp2gr
                             + cont_size
                             + cmp2cont
@@ -5564,7 +5568,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                             pcmp_gr2dnw
                             + dnw_enc_cmp
                             + 2 * cmp2cont
-                            + 1.5 * cont_size
+                            + drain_hw + cont_size
                             + cmp2gr
                             + cont_size
                             + cmp2cont
@@ -5588,7 +5592,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                             pcmp_gr2dnw
                             + dnw_enc_cmp
                             + 2 * cmp2cont
-                            + 1.5 * cont_size
+                            + drain_hw + cont_size
                             + cmp2gr
                             + cont_size
                             + cmp2cont
@@ -5612,7 +5616,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                             pcmp_gr2dnw
                             + dnw_enc_cmp
                             + 2 * cmp2cont
-                            + 1.5 * cont_size
+                            + drain_hw + cont_size
                             + cmp2gr
                             + cont_size
                             + cmp2cont
@@ -5636,7 +5640,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                             pcmp_gr2dnw
                             + dnw_enc_cmp
                             + 2 * cmp2cont
-                            + 1.5 * cont_size
+                            + drain_hw + cont_size
                             + cmp2gr
                             + cont_size
                             + cmp2cont
@@ -5660,7 +5664,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                             pcmp_gr2dnw
                             + dnw_enc_cmp
                             + 4 * cmp2cont
-                            + 2.5 * cont_size
+                            + drain_hw + 2 * cont_size
                             + cmp2gr
                             + cont_size
                             + cmp2cont
@@ -5684,7 +5688,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                             pcmp_gr2dnw
                             + dnw_enc_cmp
                             + 4 * cmp2cont
-                            + 2.5 * cont_size
+                            + drain_hw + 2 * cont_size
                             + cmp2gr
                             + cont_size
                             + cmp2cont
@@ -5708,7 +5712,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                             pcmp_gr2dnw
                             + dnw_enc_cmp
                             + 4 * cmp2cont
-                            + 2.5 * cont_size
+                            + drain_hw + 2 * cont_size
                             + cmp2gr
                             + cont_size
                             + cmp2cont
@@ -5732,7 +5736,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                             pcmp_gr2dnw
                             + dnw_enc_cmp
                             + 4 * cmp2cont
-                            + 2.5 * cont_size
+                            + drain_hw + 2 * cont_size
                             + cmp2gr
                             + cont_size
                             + cmp2cont
@@ -5795,7 +5799,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                     pcmp_gr2dnw
                     + dnw_enc_cmp
                     + 2 * cmp2cont
-                    + 1.5 * cont_size
+                    + drain_hw + cont_size
                     + cmp2gr
                     + cont_size
                     + 2 * cmp2cont
@@ -5814,7 +5818,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                 pcmp_gr2dnw
                 + dnw_enc_cmp
                 + 2 * cmp2cont
-                + 1.5 * cont_size
+                + drain_hw + cont_size
                 + cmp2gr
                 + cont_size
                 + 2 * cmp2cont
@@ -5836,7 +5840,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                             pcmp_gr2dnw
                             + dnw_enc_cmp
                             + 3 * cmp2cont
-                            + 2.5 * cont_size
+                            + drain_hw + 2 * cont_size
                             + cmp2gr
                             + cont_size
                             + cmp2cont
@@ -5874,7 +5878,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                             pcmp_gr2dnw
                             + dnw_enc_cmp
                             + 2 * cmp2cont
-                            + 1.5 * cont_size
+                            + drain_hw + cont_size
                             + cmp2gr
                             + cont_size
                             + 2 * cmp2cont
@@ -5910,7 +5914,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                             pcmp_gr2dnw
                             + dnw_enc_cmp
                             + 2 * cmp2cont
-                            + 1.5 * cont_size
+                            + drain_hw + cont_size
                             + cmp2gr
                             + cont_size
                             + 2 * cmp2cont
@@ -5948,7 +5952,7 @@ def draw_pfet_10v0_asym(layout, l, w, dgr_en):
                             pcmp_gr2dnw
                             + dnw_enc_cmp
                             + 2 * cmp2cont
-                            + 1.5 * cont_size
+                            + drain_hw + cont_size
                             + cmp2gr
                             + cont_size
                             + 2 * cmp2cont
