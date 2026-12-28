@@ -89,8 +89,8 @@ class metal_resistor(pya.PCellDeclarationHelper):
         self.Type_handle.add_choice("tm11k", "tm11k")
         self.Type_handle.add_choice("tm30k", "tm30k")
 
-        self.param("l", self.TypeDouble, "Width", default=rm1_l, unit="um")
-        self.param("w", self.TypeDouble, "Length", default=rm1_w, unit="um")
+        self.param("w", self.TypeDouble, "Width", default=rm1_l, unit="um")
+        self.param("l", self.TypeDouble, "Length", default=rm1_w, unit="um")
         self.param("area", self.TypeDouble, "Area", readonly=True, unit="um^2")
         self.param("perim", self.TypeDouble, "Perimeter", readonly=True, unit="um")
         self.param("array_x", self.TypeInt, "Repeat X", default=1)
@@ -183,7 +183,7 @@ class metal_resistor(pya.PCellDeclarationHelper):
                 or ((self.res_type) == "tm30k")
             ):
                 raise TypeError(f"Current stack ({option}) doesn't allow this option")
-        np_instance = draw_metal_res(self.layout, self.l, self.w, self.res_type)
+        np_instance = draw_metal_res(self.layout, self.w, self.l, self.res_type)
         write_cells = pya.CellInstArray(
             np_instance.cell_index(),
             pya.Trans(pya.Point(0, 0)),
@@ -208,10 +208,10 @@ class nplus_s_resistor(pya.PCellDeclarationHelper):
         super(nplus_s_resistor, self).__init__()
 
         # ===================== PARAMETERS DECLARATIONS =====================
-        self.param("deepnwell", self.TypeBoolean, "Deep NWELL", default=0)
-        self.param("pcmpgr", self.TypeBoolean, "Guard Ring", default=0)
-        self.param("l", self.TypeDouble, "Width", default=nplus_s_l, unit="um")
-        self.param("w", self.TypeDouble, "Length", default=nplus_s_w, unit="um")
+        self.param("deepnwell", self.TypeBoolean, "Deep NWELL", default=False)
+        self.param("pcmpgr", self.TypeBoolean, "Guard Ring", default=False)
+        self.param("w", self.TypeDouble, "Width", default=nplus_s_l, unit="um")
+        self.param("l", self.TypeDouble, "Length", default=nplus_s_w, unit="um")
         self.param("area", self.TypeDouble, "Area", readonly=True, unit="um^2")
         self.param("perim", self.TypeDouble, "Perimeter", readonly=True, unit="um")
         self.param("array_x", self.TypeInt, "Repeat X", default=1)
@@ -222,7 +222,7 @@ class nplus_s_resistor(pya.PCellDeclarationHelper):
         self.param(
             "y_spacing", self.TypeDouble, "spacing in y_direction", default=3, unit="um"
         )
-        self.param("sub", self.TypeBoolean, "Substrate terminal", default=1)
+        self.param("sub", self.TypeBoolean, "Substrate terminal", default=True)
 
     def display_text_impl(self):
         # Provide a descriptive text for the cell
@@ -260,7 +260,7 @@ class nplus_s_resistor(pya.PCellDeclarationHelper):
     def produce_impl(self):
         dbu_PERCISION = 1 / self.layout.dbu
         np_instance = draw_nplus_s_res(
-            self.layout, self.l, self.w, self.sub, self.deepnwell, self.pcmpgr
+            self.layout, self.w, self.l, self.sub, self.deepnwell, self.pcmpgr
         )
         write_cells = pya.CellInstArray(
             np_instance.cell_index(),
@@ -286,10 +286,10 @@ class pplus_s_resistor(pya.PCellDeclarationHelper):
         super(pplus_s_resistor, self).__init__()
 
         # ===================== PARAMETERS DECLARATIONS =====================
-        self.param("deepnwell", self.TypeBoolean, "Deep NWELL", default=0)
-        self.param("pcmpgr", self.TypeBoolean, "Guard Ring", default=0)
-        self.param("l", self.TypeDouble, "Width", default=pplus_s_l, unit="um")
-        self.param("w", self.TypeDouble, "Length", default=pplus_s_w, unit="um")
+        self.param("deepnwell", self.TypeBoolean, "Deep NWELL", default=False)
+        self.param("pcmpgr", self.TypeBoolean, "Guard Ring", default=False)
+        self.param("w", self.TypeDouble, "Width", default=pplus_s_l, unit="um")
+        self.param("l", self.TypeDouble, "Length", default=pplus_s_w, unit="um")
         self.param("area", self.TypeDouble, "Area", readonly=True, unit="um^2")
         self.param("perim", self.TypeDouble, "Perimeter", readonly=True, unit="um")
         self.param("array_x", self.TypeInt, "Repeat X", default=1)
@@ -337,7 +337,7 @@ class pplus_s_resistor(pya.PCellDeclarationHelper):
     def produce_impl(self):
         dbu_PERCISION = 1 / self.layout.dbu
         np_instance = draw_pplus_s_res(
-            self.layout, self.l, self.w, self.deepnwell, self.pcmpgr
+            self.layout, self.w, self.l, self.deepnwell, self.pcmpgr
         )
         write_cells = pya.CellInstArray(
             np_instance.cell_index(),
@@ -363,10 +363,10 @@ class nplus_u_resistor(pya.PCellDeclarationHelper):
         super(nplus_u_resistor, self).__init__()
 
         # ===================== PARAMETERS DECLARATIONS =====================
-        self.param("deepnwell", self.TypeBoolean, "Deep NWELL", default=0)
-        self.param("pcmpgr", self.TypeBoolean, "Guard Ring", default=0)
-        self.param("l", self.TypeDouble, "Width", default=nplus_u_l, unit="um")
-        self.param("w", self.TypeDouble, "Length", default=nplus_u_w, unit="um")
+        self.param("deepnwell", self.TypeBoolean, "Deep NWELL", default=False)
+        self.param("pcmpgr", self.TypeBoolean, "Guard Ring", default=False)
+        self.param("w", self.TypeDouble, "Width", default=nplus_u_l, unit="um")
+        self.param("l", self.TypeDouble, "Length", default=nplus_u_w, unit="um")
         self.param("area", self.TypeDouble, "Area", readonly=True, unit="um^2")
         self.param("perim", self.TypeDouble, "Perimeter", readonly=True, unit="um")
         self.param("array_x", self.TypeInt, "Repeat X", default=1)
@@ -377,7 +377,7 @@ class nplus_u_resistor(pya.PCellDeclarationHelper):
         self.param(
             "y_spacing", self.TypeDouble, "spacing in y_direction", default=3, unit="um"
         )
-        self.param("sub", self.TypeBoolean, "Substrate terminal", default=1)
+        self.param("sub", self.TypeBoolean, "Substrate terminal", default=True)
 
     def display_text_impl(self):
         # Provide a descriptive text for the cell
@@ -415,7 +415,7 @@ class nplus_u_resistor(pya.PCellDeclarationHelper):
     def produce_impl(self):
         dbu_PERCISION = 1 / self.layout.dbu
         np_instance = draw_nplus_u_res(
-            self.layout, self.l, self.w, self.sub, self.deepnwell, self.pcmpgr
+            self.layout, self.w, self.l, self.sub, self.deepnwell, self.pcmpgr
         )
         write_cells = pya.CellInstArray(
             np_instance.cell_index(),
@@ -441,10 +441,10 @@ class pplus_u_resistor(pya.PCellDeclarationHelper):
         super(pplus_u_resistor, self).__init__()
 
         # ===================== PARAMETERS DECLARATIONS =====================
-        self.param("deepnwell", self.TypeBoolean, "Deep NWELL", default=0)
-        self.param("pcmpgr", self.TypeBoolean, "Guard Ring", default=0)
-        self.param("l", self.TypeDouble, "Width", default=pplus_u_l, unit="um")
-        self.param("w", self.TypeDouble, "Length", default=pplus_u_w, unit="um")
+        self.param("deepnwell", self.TypeBoolean, "Deep NWELL", default=False)
+        self.param("pcmpgr", self.TypeBoolean, "Guard Ring", default=False)
+        self.param("w", self.TypeDouble, "Width", default=pplus_u_l, unit="um")
+        self.param("l", self.TypeDouble, "Length", default=pplus_u_w, unit="um")
         self.param("area", self.TypeDouble, "Area", readonly=True, unit="um^2")
         self.param("perim", self.TypeDouble, "Perimeter", readonly=True, unit="um")
         self.param("array_x", self.TypeInt, "Repeat X", default=1)
@@ -492,7 +492,7 @@ class pplus_u_resistor(pya.PCellDeclarationHelper):
     def produce_impl(self):
         dbu_PERCISION = 1 / self.layout.dbu
         np_instance = draw_pplus_u_res(
-            self.layout, self.l, self.w, self.deepnwell, self.pcmpgr
+            self.layout, self.w, self.l, self.deepnwell, self.pcmpgr
         )
         write_cells = pya.CellInstArray(
             np_instance.cell_index(),
@@ -518,8 +518,8 @@ class nwell_resistor(pya.PCellDeclarationHelper):
         super(nwell_resistor, self).__init__()
 
         # ===================== PARAMETERS DECLARATIONS =====================
-        self.param("l", self.TypeDouble, "Width", default=nwell_l, unit="um")
-        self.param("w", self.TypeDouble, "Length", default=nwell_w, unit="um")
+        self.param("w", self.TypeDouble, "Width", default=nwell_l, unit="um")
+        self.param("l", self.TypeDouble, "Length", default=nwell_w, unit="um")
         self.param("area", self.TypeDouble, "Area", readonly=True, unit="um^2")
         self.param("perim", self.TypeDouble, "Perimeter", readonly=True, unit="um")
         self.param("array_x", self.TypeInt, "Repeat X", default=1)
@@ -564,7 +564,7 @@ class nwell_resistor(pya.PCellDeclarationHelper):
 
     def produce_impl(self):
         dbu_PERCISION = 1 / self.layout.dbu
-        np_instance = draw_nwell_res(self.layout, self.l, self.w)
+        np_instance = draw_nwell_res(self.layout, self.w, self.l)
         write_cells = pya.CellInstArray(
             np_instance.cell_index(),
             pya.Trans(pya.Point(0, 0)),
@@ -589,9 +589,9 @@ class pwell_resistor(pya.PCellDeclarationHelper):
         super(pwell_resistor, self).__init__()
 
         # ===================== PARAMETERS DECLARATIONS =====================
-        self.param("pcmpgr", self.TypeBoolean, "Guard Ring", default=0)
-        self.param("l", self.TypeDouble, "Width", default=pwell_l, unit="um")
-        self.param("w", self.TypeDouble, "Length", default=pwell_w, unit="um")
+        self.param("pcmpgr", self.TypeBoolean, "Guard Ring", default=False)
+        self.param("w", self.TypeDouble, "Width", default=pwell_l, unit="um")
+        self.param("l", self.TypeDouble, "Length", default=pwell_w, unit="um")
         self.param("area", self.TypeDouble, "Area", readonly=True, unit="um^2")
         self.param("perim", self.TypeDouble, "Perimeter", readonly=True, unit="um")
         self.param("array_x", self.TypeInt, "Repeat X", default=1)
@@ -636,7 +636,7 @@ class pwell_resistor(pya.PCellDeclarationHelper):
 
     def produce_impl(self):
         dbu_PERCISION = 1 / self.layout.dbu
-        np_instance = draw_pwell_res(self.layout, self.l, self.w, self.pcmpgr)
+        np_instance = draw_pwell_res(self.layout, self.w, self.l, self.pcmpgr)
         write_cells = pya.CellInstArray(
             np_instance.cell_index(),
             pya.Trans(pya.Point(0, 0)),
@@ -661,10 +661,10 @@ class npolyf_s_resistor(pya.PCellDeclarationHelper):
         super(npolyf_s_resistor, self).__init__()
 
         # ===================== PARAMETERS DECLARATIONS =====================
-        self.param("deepnwell", self.TypeBoolean, "Deep NWELL", default=0)
-        self.param("pcmpgr", self.TypeBoolean, "Guard Ring", default=0)
-        self.param("l", self.TypeDouble, "Width", default=npolyf_s_l, unit="um")
-        self.param("w", self.TypeDouble, "Length", default=npolyf_s_w, unit="um")
+        self.param("deepnwell", self.TypeBoolean, "Deep NWELL", default=False)
+        self.param("pcmpgr", self.TypeBoolean, "Guard Ring", default=False)
+        self.param("w", self.TypeDouble, "Width", default=npolyf_s_l, unit="um")
+        self.param("l", self.TypeDouble, "Length", default=npolyf_s_w, unit="um")
         self.param("area", self.TypeDouble, "Area", readonly=True, unit="um^2")
         self.param("perim", self.TypeDouble, "Perimeter", readonly=True, unit="um")
         self.param("array_x", self.TypeInt, "Repeat X", default=1)
@@ -712,7 +712,7 @@ class npolyf_s_resistor(pya.PCellDeclarationHelper):
     def produce_impl(self):
         dbu_PERCISION = 1 / self.layout.dbu
         np_instance = draw_npolyf_s_res(
-            self.layout, self.l, self.w, self.deepnwell, self.pcmpgr
+            self.layout, self.w, self.l, self.deepnwell, self.pcmpgr
         )
         write_cells = pya.CellInstArray(
             np_instance.cell_index(),
@@ -738,10 +738,10 @@ class ppolyf_s_resistor(pya.PCellDeclarationHelper):
         super(ppolyf_s_resistor, self).__init__()
 
         # ===================== PARAMETERS DECLARATIONS =====================
-        self.param("deepnwell", self.TypeBoolean, "Deep NWELL", default=0)
-        self.param("pcmpgr", self.TypeBoolean, "Guard Ring", default=0)
-        self.param("l", self.TypeDouble, "Width", default=ppolyf_s_l, unit="um")
-        self.param("w", self.TypeDouble, "Length", default=ppolyf_s_w, unit="um")
+        self.param("deepnwell", self.TypeBoolean, "Deep NWELL", default=False)
+        self.param("pcmpgr", self.TypeBoolean, "Guard Ring", default=False)
+        self.param("w", self.TypeDouble, "Width", default=ppolyf_s_l, unit="um")
+        self.param("l", self.TypeDouble, "Length", default=ppolyf_s_w, unit="um")
         self.param("area", self.TypeDouble, "Area", readonly=True, unit="um^2")
         self.param("perim", self.TypeDouble, "Perimeter", readonly=True, unit="um")
         self.param("array_x", self.TypeInt, "Repeat X", default=1)
@@ -789,7 +789,7 @@ class ppolyf_s_resistor(pya.PCellDeclarationHelper):
     def produce_impl(self):
         dbu_PERCISION = 1 / self.layout.dbu
         np_instance = draw_ppolyf_s_res(
-            self.layout, self.l, self.w, self.deepnwell, self.pcmpgr
+            self.layout, self.w, self.l, self.deepnwell, self.pcmpgr
         )
         write_cells = pya.CellInstArray(
             np_instance.cell_index(),
@@ -815,10 +815,10 @@ class npolyf_u_resistor(pya.PCellDeclarationHelper):
         super(npolyf_u_resistor, self).__init__()
 
         # ===================== PARAMETERS DECLARATIONS =====================
-        self.param("deepnwell", self.TypeBoolean, "Deep NWELL", default=0)
-        self.param("pcmpgr", self.TypeBoolean, "Guard Ring", default=0)
-        self.param("l", self.TypeDouble, "Width", default=npolyf_u_l, unit="um")
-        self.param("w", self.TypeDouble, "Length", default=npolyf_u_w, unit="um")
+        self.param("deepnwell", self.TypeBoolean, "Deep NWELL", default=False)
+        self.param("pcmpgr", self.TypeBoolean, "Guard Ring", default=False)
+        self.param("w", self.TypeDouble, "Width", default=npolyf_u_l, unit="um")
+        self.param("l", self.TypeDouble, "Length", default=npolyf_u_w, unit="um")
         self.param("area", self.TypeDouble, "Area", readonly=True, unit="um^2")
         self.param("perim", self.TypeDouble, "Perimeter", readonly=True, unit="um")
         self.param("array_x", self.TypeInt, "Repeat X", default=1)
@@ -866,7 +866,7 @@ class npolyf_u_resistor(pya.PCellDeclarationHelper):
     def produce_impl(self):
         dbu_PERCISION = 1 / self.layout.dbu
         np_instance = draw_npolyf_u_res(
-            self.layout, self.l, self.w, self.deepnwell, self.pcmpgr
+            self.layout, self.w, self.l, self.deepnwell, self.pcmpgr
         )
         write_cells = pya.CellInstArray(
             np_instance.cell_index(),
@@ -892,10 +892,10 @@ class ppolyf_u_resistor(pya.PCellDeclarationHelper):
         super(ppolyf_u_resistor, self).__init__()
 
         # ===================== PARAMETERS DECLARATIONS =====================
-        self.param("deepnwell", self.TypeBoolean, "Deep NWELL", default=0)
-        self.param("pcmpgr", self.TypeBoolean, "Guard Ring", default=0)
-        self.param("l", self.TypeDouble, "Width", default=ppolyf_u_l, unit="um")
-        self.param("w", self.TypeDouble, "Length", default=ppolyf_u_w, unit="um")
+        self.param("deepnwell", self.TypeBoolean, "Deep NWELL", default=False)
+        self.param("pcmpgr", self.TypeBoolean, "Guard Ring", default=False)
+        self.param("w", self.TypeDouble, "Width", default=ppolyf_u_l, unit="um")
+        self.param("l", self.TypeDouble, "Length", default=ppolyf_u_w, unit="um")
         self.param("area", self.TypeDouble, "Area", readonly=True, unit="um^2")
         self.param("perim", self.TypeDouble, "Perimeter", readonly=True, unit="um")
         self.param("array_x", self.TypeInt, "Repeat X", default=1)
@@ -943,7 +943,7 @@ class ppolyf_u_resistor(pya.PCellDeclarationHelper):
     def produce_impl(self):
         dbu_PERCISION = 1 / self.layout.dbu
         np_instance = draw_ppolyf_u_res(
-            self.layout, self.l, self.w, self.deepnwell, self.pcmpgr
+            self.layout, self.w, self.l, self.deepnwell, self.pcmpgr
         )
         write_cells = pya.CellInstArray(
             np_instance.cell_index(),
@@ -969,14 +969,14 @@ class ppolyf_u_high_Rs_resistor(pya.PCellDeclarationHelper):
         super(ppolyf_u_high_Rs_resistor, self).__init__()
 
         # ===================== PARAMETERS DECLARATIONS =====================
-        self.param("deepnwell", self.TypeBoolean, "Deep NWELL", default=0)
-        self.param("pcmpgr", self.TypeBoolean, "Guard Ring", default=0)
+        self.param("deepnwell", self.TypeBoolean, "Deep NWELL", default=False)
+        self.param("pcmpgr", self.TypeBoolean, "Guard Ring", default=False)
         self.Type_handle = self.param("volt", self.TypeList, "Voltage area")
         self.Type_handle.add_choice("3.3V", "3.3V")
         self.Type_handle.add_choice("5/6V", "5/6V")
 
-        self.param("l", self.TypeDouble, "Width", default=ppolyf_u_h_res_l, unit="um")
-        self.param("w", self.TypeDouble, "Length", default=ppolyf_u_h_res_w, unit="um")
+        self.param("w", self.TypeDouble, "Width", default=ppolyf_u_h_res_l, unit="um")
+        self.param("l", self.TypeDouble, "Length", default=ppolyf_u_h_res_w, unit="um")
         self.param("area", self.TypeDouble, "Area", readonly=True, unit="um^2")
         self.param("perim", self.TypeDouble, "Perimeter", readonly=True, unit="um")
         self.param("array_x", self.TypeInt, "Repeat X", default=1)
@@ -1028,7 +1028,7 @@ class ppolyf_u_high_Rs_resistor(pya.PCellDeclarationHelper):
     def produce_impl(self):
         dbu_PERCISION = 1 / self.layout.dbu
         np_instance = draw_ppolyf_u_high_Rs_res(
-            self.layout, self.l, self.w, self.volt, self.deepnwell, self.pcmpgr
+            self.layout, self.w, self.l, self.volt, self.deepnwell, self.pcmpgr
         )
         write_cells = pya.CellInstArray(
             np_instance.cell_index(),
